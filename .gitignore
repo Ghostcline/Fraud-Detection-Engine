@@ -11,3 +11,5 @@ models/*.pkl
 
 *.pyc
 .DS_Store
+
+dashboard/demo_transactions.json
