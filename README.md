@@ -1,4 +1,4 @@
- <div align="center">
+﻿ <div align="center">
 
 # Fraud Detection Engine
 
@@ -17,12 +17,12 @@
 </p>
 
 <p>
-<a href="#-system-architecture">Architecture</a> •
-<a href="#-project-overview">Overview</a> •
-<a href="#-dashboard-preview">Dashboard</a> •
-<a href="#-machine-learning-pipeline">ML Pipeline</a> •
-<a href="#-model-performance">Results</a> •
-<a href="#-api-documentation">API</a> •
+<a href="#-system-architecture">Architecture</a> â€¢
+<a href="#-project-overview">Overview</a> â€¢
+<a href="#-dashboard-preview">Dashboard</a> â€¢
+<a href="#-machine-learning-pipeline">ML Pipeline</a> â€¢
+<a href="#-model-performance">Results</a> â€¢
+<a href="#-api-documentation">API</a> â€¢
 <a href="#-getting-started">Getting Started</a>
 </p>
 
@@ -133,7 +133,7 @@ The Transaction Analyzer allows users to submit transaction features and receive
 
 ![Legitimate Prediction](docs/images/legitimate-prediction.png)
 
-**Transaction Analyzer – Input**
+**Transaction Analyzer â€“ Input**
 
 ![Transaction Analyzer Input](docs/images/transaction-analyzer-1.png)
 
@@ -141,7 +141,7 @@ The Transaction Analyzer allows users to submit transaction features and receive
 
 ### Transaction History
 
-![Transaction History](docs/images/transaction-history.png)
+![Transaction History](docs/images/transaction-history-new.png)
 
 ---
 
@@ -451,11 +451,11 @@ Before running the application, prepare the required local files:
 
 ```text
 data/
-├── data_splits.pkl
-└── ...
+â”œâ”€â”€ data_splits.pkl
+â””â”€â”€ ...
 
 models/
-└── fraud_detection_model.pkl
+â””â”€â”€ fraud_detection_model.pkl
 ```
 
 The training script expects `data/data_splits.pkl` and saves the trained Random Forest model to `models/fraud_detection_model.pkl`.
@@ -494,58 +494,58 @@ The dashboard communicates with the FastAPI service, so the API should be runnin
 
 ```text
 Fraud-Detection-Engine/
-│
-├── api/
-│   ├── main.py
-│   └── schemas.py
-│
-├── dashboard/
-│   ├── app.py
-│   └── create_demo_data.py
-│
-├── data/
-│   └── (local datasets and generated splits)
-│
-├── docs/
-│   └── images/
-│       ├── api-request-body.png
-│       ├── api-responses.png
-│       ├── confusion-matrix.png
-│       ├── dashboard-overview.png
-│       ├── evaluation-curves.png
-│       ├── feature-importance.png
-│       ├── fraud-prediction.png
-│       ├── legitimate-prediction.png
-│       ├── model-performance.png
-│       ├── transaction-analyzer-1.png
-│       ├── transaction-analyzer-2.png
-│       └── transaction-history.png
-│
-├── models/
-│   └── (locally generated model artifacts)
-│
-├── notebooks/
-│   ├── 01_EDA.ipynb
-│   ├── 02_Preprocessing.ipynb
-│   ├── 03_Model_Training.ipynb
-│   ├── 04_Model_Evaluation.ipynb
-│   └── 05_Threshold_Tuning.ipynb
-│
-├── src/
-│   ├── __init__.py
-│   ├── evaluate.py
-│   ├── predict.py
-│   ├── preprocessing.py
-│   └── train.py
-│
-├── tests/
-│   ├── test_api.py
-│   └── test_model.py
-│
-├── .gitignore
-├── Dockerfile
-├── requirements.txt
-└── README.md
+â”‚
+â”œâ”€â”€ api/
+â”‚   â”œâ”€â”€ main.py
+â”‚   â””â”€â”€ schemas.py
+â”‚
+â”œâ”€â”€ dashboard/
+â”‚   â”œâ”€â”€ app.py
+â”‚   â””â”€â”€ create_demo_data.py
+â”‚
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ (local datasets and generated splits)
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â””â”€â”€ images/
+â”‚       â”œâ”€â”€ api-request-body.png
+â”‚       â”œâ”€â”€ api-responses.png
+â”‚       â”œâ”€â”€ confusion-matrix.png
+â”‚       â”œâ”€â”€ dashboard-overview.png
+â”‚       â”œâ”€â”€ evaluation-curves.png
+â”‚       â”œâ”€â”€ feature-importance.png
+â”‚       â”œâ”€â”€ fraud-prediction.png
+â”‚       â”œâ”€â”€ legitimate-prediction.png
+â”‚       â”œâ”€â”€ model-performance.png
+â”‚       â”œâ”€â”€ transaction-analyzer-1.png
+â”‚       â”œâ”€â”€ transaction-analyzer-2.png
+â”‚       â””â”€â”€ transaction-history-new.png
+â”‚
+â”œâ”€â”€ models/
+â”‚   â””â”€â”€ (locally generated model artifacts)
+â”‚
+â”œâ”€â”€ notebooks/
+â”‚   â”œâ”€â”€ 01_EDA.ipynb
+â”‚   â”œâ”€â”€ 02_Preprocessing.ipynb
+â”‚   â”œâ”€â”€ 03_Model_Training.ipynb
+â”‚   â”œâ”€â”€ 04_Model_Evaluation.ipynb
+â”‚   â””â”€â”€ 05_Threshold_Tuning.ipynb
+â”‚
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ evaluate.py
+â”‚   â”œâ”€â”€ predict.py
+â”‚   â”œâ”€â”€ preprocessing.py
+â”‚   â””â”€â”€ train.py
+â”‚
+â”œâ”€â”€ tests/
+â”‚   â”œâ”€â”€ test_api.py
+â”‚   â””â”€â”€ test_model.py
+â”‚
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ Dockerfile
+â”œâ”€â”€ requirements.txt
+â””â”€â”€ README.md
 ```
 
 ---
@@ -624,6 +624,7 @@ The current system is an educational and portfolio engineering project, not a pr
 
 <div align="center">
 
-**Built to demonstrate practical Machine Learning Engineering — from experimentation to deployment.**
+**Built to demonstrate practical Machine Learning Engineering â€” from experimentation to deployment.**
 
 </div>
+
