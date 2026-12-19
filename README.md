@@ -1,4 +1,5 @@
-#  Fraud Detection Engine
+# Fraud Detection Engine
+
 ### An End-to-End Machine Learning System for Intelligent Credit Card Fraud Detection
 
 <p align="center">
@@ -16,18 +17,18 @@
 </p>
 
 <p align="center">
-  <a href="#-project-overview">Overview</a> •
-  <a href="#-dashboard-preview">Dashboard</a> •
-  <a href="#-machine-learning-pipeline">ML Pipeline</a> •
-  <a href="#-model-performance">Results</a> •
-  <a href="#-system-architecture">Architecture</a> •
-  <a href="#-api-documentation">API</a> •
-  <a href="#-getting-started">Getting Started</a>
+  <a href="#project-overview">Overview</a> •
+  <a href="#system-architecture">Architecture</a> •
+  <a href="#machine-learning-pipeline">ML Pipeline</a> •
+  <a href="#model-performance">Results</a> •
+  <a href="#dashboard-preview">Dashboard</a> •
+  <a href="#api-documentation">API</a> •
+  <a href="#getting-started">Getting Started</a>
 </p>
 
 ---
 
-##  Project Overview
+## Project Overview
 
 Fraud Detection Engine is an end-to-end machine learning application designed to identify potentially fraudulent credit card transactions.
 
@@ -37,7 +38,7 @@ A major challenge in fraud detection is the extreme imbalance between legitimate
 
 This project addresses that challenge by focusing on **Average Precision, Precision, Recall, F1-score, and business-oriented decision evaluation**, rather than relying on accuracy alone.
 
-###  Project Objectives
+### Project Objectives
 
 - Build a complete fraud detection pipeline.
 - Investigate and handle highly imbalanced transaction data.
@@ -54,55 +55,51 @@ This project addresses that challenge by focusing on **Average Precision, Precis
 
 ---
 
-##  Dashboard Preview
+## System Architecture
 
-The project includes an interactive Streamlit dashboard that brings model evaluation and transaction analysis into one interface.
+The system is organized into two main stages: **Machine Learning Development** and **Application & Deployment**.
 
-### Dashboard Overview
+The ML workflow produces a selected model, which is then integrated into a reusable prediction engine and exposed through the API. The Streamlit dashboard communicates with the API to provide an interactive interface.
 
-![Dashboard Overview](docs/images/dashboard-overview.png)
+```mermaid
+flowchart TB
+    subgraph ML["MACHINE LEARNING DEVELOPMENT"]
+        A["Transaction Dataset"] --> B["Exploratory Data Analysis"]
+        B --> C["Data Preprocessing"]
+        C --> D["Stratified Data Splitting"]
+        D --> E["Model Training & Comparison"]
+        E --> F["Hyperparameter Optimization"]
+        F --> G["Threshold Optimization"]
+        G --> H["Final Selected Model"]
+    end
 
-### Model Performance
+    subgraph APP["APPLICATION & DEPLOYMENT"]
+        H --> I["Prediction Engine"]
+        I --> J["FastAPI REST API"]
+        J <--> K["Streamlit Dashboard"]
+        K --> L["Transaction Prediction & Monitoring"]
+    end
 
-![Model Performance](docs/images/model-performance.png)
+    subgraph QUALITY["QUALITY & DELIVERY"]
+        M["Pytest Automated Tests"] -.-> J
+        N["Docker Containerization"] -.-> J
+    end
+```
 
-### Confusion Matrix
+### Main Components
 
-![Confusion Matrix](docs/images/confusion-matrix.png)
-
-### Evaluation Curves
-
-![Evaluation Curves](docs/images/evaluation-curves.png)
-
-### Feature Importance
-
-![Feature Importance](docs/images/feature-importance.png)
-
-### Transaction Analyzer
-
-The Transaction Analyzer allows users to submit transaction features and receive a fraud prediction with its estimated probability.
-
-**Fraud Prediction**
-
-![Fraud Prediction](docs/images/fraud-prediction.png)
-
-**Legitimate Prediction**
-
-![Legitimate Prediction](docs/images/legitimate-prediction.png)
-
-**Transaction Analyzer – Input**
-
-![Transaction Analyzer Input](docs/images/transaction-analyzer-1.png)
-
-![Transaction Analyzer Input Details](docs/images/transaction-analyzer-2.png)
-
-### Transaction History
-
-![Transaction History](docs/images/transaction-history.png)
+| Component | Responsibility |
+|---|---|
+| Notebooks | Data exploration, experimentation, and evaluation |
+| `src/` | Reusable ML training, preprocessing, and prediction logic |
+| `api/` | REST API and request validation |
+| `dashboard/` | Interactive monitoring and transaction analysis |
+| `tests/` | Automated model and API tests |
+| Docker | Containerized API execution |
 
 ---
 
-##  Machine Learning Pipeline
+## Machine Learning Pipeline
 
 The machine learning workflow was developed through a structured experimentation process.
 
@@ -141,7 +138,7 @@ Stratification was used to preserve the target distribution across the splits.
 
 ### 3. Model Comparison
 
-Four classification algorithms were evaluated against a Dummy Classifier baseline.
+Four classification algorithms were evaluated against a Dummy Classifier baseline:
 
 - Dummy Classifier
 - Logistic Regression
@@ -179,7 +176,7 @@ The selection was made using validation results, keeping the test set independen
 
 ---
 
-##  Model Performance
+## Model Performance
 
 ### Validation Model Comparison
 
@@ -223,7 +220,7 @@ The results demonstrate why fraud detection requires evaluating both false posit
 
 ---
 
-##  Decision Threshold Optimization
+## Decision Threshold Optimization
 
 A classification model produces a probability score. The classification threshold determines how that score becomes a final decision.
 
@@ -264,47 +261,61 @@ The validation threshold was kept fixed during final test evaluation.
 
 ---
 
-##  System Architecture
+## Dashboard Preview
 
-The application separates the machine learning prediction logic from the API and dashboard layers.
+The interactive Streamlit dashboard combines model evaluation, transaction analysis, and transaction monitoring in one interface.
 
-```mermaid
-flowchart TD
-    A["Transaction Data"] --> B["Exploratory Data Analysis"]
-    B --> C["Data Preprocessing"]
-    C --> D["Train / Validation / Test Split"]
-    D --> E["Model Training & Comparison"]
-    E --> F["Hyperparameter Optimization"]
-    F --> G["Threshold Optimization"]
-    G --> H["Final Model"]
-    
-    H --> I["Prediction Engine"]
-    I --> J["FastAPI REST API"]
-    J --> K["Streamlit Dashboard"]
-    
-    L["User"] --> K
-    K --> J
-    J --> M["Fraud Probability & Decision"]
-    M --> K
-    
-    N["Pytest"] --> J
-    O["Docker"] --> J
-```
+### Dashboard Overview
 
-### Main Components
+![Dashboard Overview](docs/images/dashboard-overview.png)
 
-| Component | Responsibility |
-|---|---|
-| Notebooks | Data exploration, experimentation, and evaluation |
-| `src/` | Reusable ML training, preprocessing, and prediction logic |
-| `api/` | REST API and request validation |
-| `dashboard/` | Interactive monitoring and transaction analysis |
-| `tests/` | Automated model and API tests |
-| Docker | Containerized API execution |
+### Model Evaluation
+
+**Model Performance**
+
+![Model Performance](docs/images/model-performance.png)
+
+**Confusion Matrix**
+
+![Confusion Matrix](docs/images/confusion-matrix.png)
+
+**Evaluation Curves**
+
+![Evaluation Curves](docs/images/evaluation-curves.png)
+
+**Feature Importance**
+
+![Feature Importance](docs/images/feature-importance.png)
+
+### Transaction Analyzer
+
+The Transaction Analyzer allows users to submit transaction features and receive fraud predictions with estimated probabilities.
+
+**Fraud Prediction**
+
+![Fraud Prediction](docs/images/fraud-prediction.png)
+
+**Legitimate Prediction**
+
+![Legitimate Prediction](docs/images/legitimate-prediction.png)
+
+**Transaction Input**
+
+![Transaction Analyzer Input](docs/images/transaction-analyzer-1.png)
+
+**Transaction Input Details**
+
+![Transaction Analyzer Details](docs/images/transaction-analyzer-2.png)
+
+### Transaction History
+
+The dashboard also provides a history of analyzed transactions for monitoring and review.
+
+![Transaction History](docs/images/transaction-history.png)
 
 ---
 
-##  API Documentation
+## API Documentation
 
 The prediction engine is exposed through a FastAPI application.
 
@@ -354,7 +365,7 @@ Invalid requests are rejected through API validation rather than being passed di
 
 ---
 
-##  Docker Deployment
+## Docker Deployment
 
 The FastAPI application can be packaged and executed inside a Docker container.
 
@@ -386,7 +397,7 @@ http://localhost:8000/docs
 
 ---
 
-##  Automated Testing
+## Automated Testing
 
 Automated tests were implemented using Pytest to verify core functionality.
 
@@ -406,7 +417,7 @@ pytest -v
 
 ---
 
-##  Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -487,7 +498,7 @@ The dashboard communicates with the FastAPI service, so the API should be runnin
 
 ---
 
-##  Project Structure
+## Project Structure
 
 ```text
 Fraud-Detection-Engine/
@@ -547,7 +558,7 @@ Fraud-Detection-Engine/
 
 ---
 
-##  Technology Stack
+## Technology Stack
 
 | Category | Technologies |
 |---|---|
@@ -565,7 +576,7 @@ Fraud-Detection-Engine/
 
 ---
 
-##  Engineering Decisions
+## Engineering Decisions
 
 Several decisions were made to make the project more than a simple model-training exercise.
 
@@ -595,7 +606,7 @@ Docker provides a consistent environment for running the API.
 
 ---
 
-##  Limitations & Future Improvements
+## Limitations & Future Improvements
 
 Although the project implements a complete workflow, several improvements could make it more suitable for real-world deployment.
 
@@ -613,7 +624,7 @@ The current system is an educational and portfolio engineering project, not a pr
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **GitHub:** [@Ghostcline](https://github.com/Ghostcline)
 
