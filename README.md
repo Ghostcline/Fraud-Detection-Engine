@@ -1,187 +1,116 @@
-# Fraud Detection Engine
+ <div align="center">
 
-### An End-to-End Machine Learning System for Intelligent Credit Card Fraud Detection
+# FRAUD DETECTION ENGINE
 
-<p align="center">
-  <strong>From raw transaction data to model training, evaluation, decision optimization, REST API deployment, and interactive monitoring.</strong>
-</p>
+### Intelligent Fraud Detection. Engineered End to End.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange" />
-  <img src="https://img.shields.io/badge/Model-Random%20Forest-green" />
-  <img src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi" />
-  <img src="https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit" />
-  <img src="https://img.shields.io/badge/Deployment-Docker-2496ED?logo=docker" />
-  <img src="https://img.shields.io/badge/Tests-12%20Passed-brightgreen" />
-</p>
+A production-oriented Machine Learning system for detecting suspicious credit card transactions — from model development and decision optimization to REST API deployment and interactive monitoring.
 
-<p align="center">
-  <a href="#project-overview">Overview</a> •
-  <a href="#system-architecture">Architecture</a> •
-  <a href="#machine-learning-pipeline">ML Pipeline</a> •
-  <a href="#model-performance">Results</a> •
-  <a href="#dashboard-preview">Dashboard</a> •
-  <a href="#api-documentation">API</a> •
-  <a href="#getting-started">Getting Started</a>
-</p>
+<br/>
+
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-Modeling-189E65?style=for-the-badge)](https://xgboost.readthedocs.io/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+
+<br/>
+
+**[Explore the Repository](https://github.com/Ghostcline/Fraud-Detection-Engine)**
+
+</div>
 
 ---
 
-## Project Overview
+## THE SYSTEM
 
-Fraud Detection Engine is an end-to-end machine learning application designed to identify potentially fraudulent credit card transactions.
+Fraud detection is not simply a classification problem.
 
-The project goes beyond training a classification model. It implements a complete workflow covering data exploration, preprocessing, model experimentation, hyperparameter optimization, decision-threshold tuning, model evaluation, API development, automated testing, containerization, and an interactive dashboard.
+A model can achieve impressive accuracy while failing to identify the transactions that matter most. This project approaches fraud detection as an end-to-end engineering problem, combining imbalanced learning, model evaluation, decision-threshold optimization, and application deployment.
 
-A major challenge in fraud detection is the extreme imbalance between legitimate and fraudulent transactions. A model can achieve extremely high accuracy while failing to identify the transactions that matter most.
+The result is a complete system that transforms transaction data into actionable predictions through a reusable inference engine, a REST API, and an interactive monitoring dashboard.
 
-This project addresses that challenge by focusing on **Average Precision, Precision, Recall, F1-score, and business-oriented decision evaluation**, rather than relying on accuracy alone.
+## SYSTEM ARCHITECTURE
 
-### Project Objectives
-
-- Build a complete fraud detection pipeline.
-- Investigate and handle highly imbalanced transaction data.
-- Compare multiple classification algorithms.
-- Optimize model hyperparameters using cross-validation.
-- Select a model based on validation performance.
-- Optimize the classification threshold based on a simplified cost analysis.
-- Evaluate the final model on an independent test set.
-- Build a reusable prediction engine.
-- Expose predictions through a REST API.
-- Containerize the API using Docker.
-- Develop an interactive dashboard for transaction monitoring and model evaluation.
-- Implement automated tests for core model and API functionality.
-
----
-
-## System Architecture
-
-The system is organized into two main stages: **Machine Learning Development** and **Application & Deployment**.
-
-The ML workflow produces a selected model, which is then integrated into a reusable prediction engine and exposed through the API. The Streamlit dashboard communicates with the API to provide an interactive interface.
+<div align="center">
 
 ```mermaid
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "background": "#0B1020",
+    "primaryColor": "#172554",
+    "primaryTextColor": "#E2E8F0",
+    "primaryBorderColor": "#3B82F6",
+    "lineColor": "#64748B",
+    "secondaryColor": "#102A43",
+    "tertiaryColor": "#172033",
+    "clusterBkg": "#111827",
+    "clusterBorder": "#334155",
+    "fontFamily": "Inter, Arial",
+    "fontSize": "14px"
+  },
+  "flowchart": {
+    "curve": "basis",
+    "nodeSpacing": 38,
+    "rankSpacing": 48,
+    "padding": 18
+  }
+}}%%
+
 flowchart TB
-    subgraph ML["MACHINE LEARNING DEVELOPMENT"]
-        A["Transaction Dataset"] --> B["Exploratory Data Analysis"]
-        B --> C["Data Preprocessing"]
-        C --> D["Stratified Data Splitting"]
-        D --> E["Model Training & Comparison"]
-        E --> F["Hyperparameter Optimization"]
-        F --> G["Threshold Optimization"]
-        G --> H["Final Selected Model"]
+
+    subgraph DATA["01  /  DATA & MODEL DEVELOPMENT"]
+        direction LR
+        A["Transaction<br/>Dataset"] --> B["Exploratory<br/>Analysis"]
+        B --> C["Preprocessing<br/>& Validation"]
+        C --> D["Model Training<br/>& Comparison"]
+        D --> E["Hyperparameter<br/>Optimization"]
+        E --> F["Threshold<br/>Optimization"]
     end
 
-    subgraph APP["APPLICATION & DEPLOYMENT"]
-        H --> I["Prediction Engine"]
-        I --> J["FastAPI REST API"]
-        J <--> K["Streamlit Dashboard"]
-        K --> L["Transaction Prediction & Monitoring"]
+    subgraph INFERENCE["02  /  PREDICTION ENGINE"]
+        direction LR
+        G["Selected<br/>Random Forest"] --> H["Reusable<br/>Inference Engine"]
+        H --> I["Fraud Probability<br/>& Decision"]
     end
 
-    subgraph QUALITY["QUALITY & DELIVERY"]
-        M["Pytest Automated Tests"] -.-> J
-        N["Docker Containerization"] -.-> J
+    subgraph DELIVERY["03  /  APPLICATION LAYER"]
+        direction LR
+        J["FastAPI<br/>REST API"] <--> K["Streamlit<br/>Dashboard"]
+        K --> L["Transaction<br/>Analysis & History"]
     end
+
+    subgraph QUALITY["04  /  ENGINEERING & DELIVERY"]
+        direction LR
+        M["Pytest<br/>Automated Tests"]
+        N["Docker<br/>Containerization"]
+    end
+
+    F --> G
+    I --> J
+    M -.-> J
+    N -.-> J
+
+    style DATA fill:#111827,stroke:#334155,color:#E2E8F0
+    style INFERENCE fill:#102A43,stroke:#2563EB,color:#E2E8F0
+    style DELIVERY fill:#132B2B,stroke:#0D9488,color:#E2E8F0
+    style QUALITY fill:#241A3A,stroke:#8B5CF6,color:#E2E8F0
 ```
 
-### Main Components
+</div>
 
-| Component | Responsibility |
-|---|---|
-| Notebooks | Data exploration, experimentation, and evaluation |
-| `src/` | Reusable ML training, preprocessing, and prediction logic |
-| `api/` | REST API and request validation |
-| `dashboard/` | Interactive monitoring and transaction analysis |
-| `tests/` | Automated model and API tests |
-| Docker | Containerized API execution |
+<sub>Architecture overview — from raw transaction data to deployed prediction and monitoring.</sub>
 
----
+## MACHINE LEARNING
 
-## Machine Learning Pipeline
+### Model Development
 
-The machine learning workflow was developed through a structured experimentation process.
-
-### 1. Exploratory Data Analysis
-
-The initial analysis investigated:
-
-- Dataset structure and feature distributions.
-- Missing values and duplicate records.
-- Target class distribution.
-- Feature correlations.
-- Relationships between transaction features and fraud labels.
-- Potential data quality issues.
-
-The analysis identified a severe class imbalance, making conventional accuracy an insufficient measure of model quality.
-
-### 2. Data Preprocessing
-
-The preprocessing workflow includes:
-
-- Data cleaning.
-- Duplicate-record handling.
-- Feature and target separation.
-- Stratified training, validation, and test splitting.
-- Consistent feature structure for model training and prediction.
-
-The resulting dataset was divided into:
-
-| Dataset | Samples |
-|---|---:|
-| Training | 198,608 |
-| Validation | 42,559 |
-| Test | 42,559 |
-
-Stratification was used to preserve the target distribution across the splits.
-
-### 3. Model Comparison
-
-Four classification algorithms were evaluated against a Dummy Classifier baseline:
-
-- Dummy Classifier
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- XGBoost
-
-**Average Precision (AP)** was used as a primary comparison metric because it is particularly informative for highly imbalanced classification problems.
-
-### 4. Hyperparameter Optimization
-
-Random Forest and XGBoost underwent hyperparameter tuning to improve their validation performance.
-
-The best-performing Random Forest configuration was:
-
-```python
-RandomForestClassifier(
-    n_estimators=700,
-    min_samples_leaf=1,
-    max_features="log2",
-    max_depth=None,
-    class_weight="balanced",
-    random_state=42,
-    n_jobs=-1
-)
-```
-
-The tuned Random Forest achieved a cross-validation Average Precision of **0.847015**.
-
-### 5. Model Selection
-
-The tuned Random Forest was selected based on its validation Average Precision.
-
-The selection was made using validation results, keeping the test set independent for final evaluation.
-
----
-
-## Model Performance
-
-### Validation Model Comparison
+The project evaluates multiple approaches to identify a model capable of handling highly imbalanced transaction data.
 
 | Model | Validation Average Precision |
-|---|---:|
+|:---|---:|
 | Dummy Classifier | 0.001668 |
 | Logistic Regression | 0.687661 |
 | Decision Tree | 0.523810 |
@@ -190,448 +119,203 @@ The selection was made using validation results, keeping the test set independen
 | **Tuned Random Forest** | **0.858308** |
 | Tuned XGBoost | 0.847252 |
 
-The tuned Random Forest achieved the highest validation Average Precision among the evaluated models.
+**Selected model: Tuned Random Forest**
 
-### Final Test Evaluation
+The final model was selected using validation Average Precision, not test-set performance.
 
-The selected Random Forest was evaluated on the independent test set using a classification threshold of **0.24**.
+### Why Average Precision?
 
-| Metric | Test Result |
-|---|---:|
-| Average Precision | 0.808851 |
-| ROC-AUC | 0.964078 |
-| Precision | 0.8485 |
-| Recall | 0.7887 |
-| F1-score | 0.8176 |
+With fraud representing a tiny fraction of transactions, accuracy alone can be misleading.
 
-### Confusion Matrix
+Average Precision provides a more informative view of the precision-recall trade-off, helping evaluate how effectively a model identifies fraud without overwhelming the system with false alarms.
 
-```text
-                 Predicted
-                 Legitimate   Fraud
+### Decision Threshold Optimization
 
-Actual Legitimate   42,478      10
-Actual Fraud            15      56
-```
+A default probability threshold of 0.50 is not necessarily the best operational decision.
 
-The model successfully identified 56 fraudulent transactions while missing 15 fraudulent cases in the test set.
+Instead, the system evaluates alternative thresholds against a simplified cost model, balancing:
 
-The results demonstrate why fraud detection requires evaluating both false positives and false negatives instead of relying on overall accuracy.
+- Missed fraudulent transactions.
+- False-positive alerts requiring investigation.
+- Precision and recall trade-offs.
 
----
+**Selected threshold: `0.24`**
 
-## Decision Threshold Optimization
+This threshold was selected using validation data and then evaluated on the held-out test set.
 
-A classification model produces a probability score. The classification threshold determines how that score becomes a final decision.
+## MODEL PERFORMANCE
 
-Instead of automatically using the default threshold of 0.50, this project investigated different thresholds to understand their impact on:
+<div align="center">
 
-- Precision
-- Recall
-- F1-score
-- True Positives
-- False Positives
-- False Negatives
-- True Negatives
+| Test Metric | Result |
+|:---|---:|
+| Average Precision | **0.8089** |
+| ROC-AUC | **0.9641** |
+| Precision | **0.8485** |
+| Recall | **0.7887** |
+| F1-Score | **0.8176** |
+| Decision Threshold | **0.24** |
 
-A threshold of **0.24** was selected using a simplified cost-based evaluation on the validation set.
+</div>
 
-### Why Threshold Optimization Matters
+### Test Confusion Matrix
 
-- A lower threshold can identify more fraudulent transactions but may increase false alarms.
-- A higher threshold can reduce false alarms but may allow more fraudulent transactions to pass undetected.
+| | Predicted Legitimate | Predicted Fraud |
+|:---|---:|---:|
+| **Actually Legitimate** | 42,478 | 10 |
+| **Actually Fraud** | 15 | 56 |
 
-The appropriate threshold depends on the operational costs of missed fraud and manual transaction reviews.
+The selected operating point identifies 56 of the 71 fraudulent transactions in the test set, while generating 10 false-positive alerts.
 
-### Simplified Cost Analysis
+<sub>Results are from the held-out test set. Fraud cases are relatively rare, so the positive-class support should be considered when interpreting the metrics.</sub>
 
-The project uses the following illustrative assumptions:
+## APPLICATION SHOWCASE
 
-- A missed fraudulent transaction contributes its transaction amount to estimated loss.
-- Each false positive incurs an assumed manual review cost of RM10.
+An interactive interface built to make model predictions, evaluation results, and transaction monitoring accessible beyond the notebook.
 
-| Evaluation | Missed Fraud Amount | False Positives | Estimated Cost |
-|---|---:|---:|---:|
-| Validation | RM640.78 | 4 | RM680.78 |
-| Test | RM3,238.80 | 10 | RM3,338.80 |
+### 01 — Monitoring Dashboard
 
-**Important:** This is a simplified cost proxy, not a real banking loss model. Actual fraud losses, recoveries, transaction disputes, and investigation costs can differ significantly.
+<img src="docs/images/dashboard-overview.png" width="100%" alt="Fraud Detection Dashboard Overview"/>
 
-The validation threshold was kept fixed during final test evaluation.
+### 02 — Model Intelligence
 
----
+<table>
+<tr>
+<td width="50%">
+<img src="docs/images/model-performance.png" width="100%" alt="Model Performance"/>
+</td>
+<td width="50%">
+<img src="docs/images/confusion-matrix.png" width="100%" alt="Confusion Matrix"/>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/images/evaluation-curves.png" width="100%" alt="Model Evaluation Curves"/>
+</td>
+<td width="50%">
+<img src="docs/images/feature-importance.png" width="100%" alt="Feature Importance"/>
+</td>
+</tr>
+</table>
 
-## Dashboard Preview
+### 03 — Transaction Intelligence
 
-The interactive Streamlit dashboard combines model evaluation, transaction analysis, and transaction monitoring in one interface.
+<table>
+<tr>
+<td width="50%">
+<img src="docs/images/transaction-analyzer-1.png" width="100%" alt="Transaction Analyzer Input"/>
+</td>
+<td width="50%">
+<img src="docs/images/transaction-analyzer-2.png" width="100%" alt="Transaction Analyzer Details"/>
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/images/fraud-prediction.png" width="100%" alt="Fraudulent Transaction Prediction"/>
+</td>
+<td width="50%">
+<img src="docs/images/legitimate-prediction.png" width="100%" alt="Legitimate Transaction Prediction"/>
+</td>
+</tr>
+</table>
 
-### Dashboard Overview
+### 04 — Transaction Monitoring History
 
-![Dashboard Overview](docs/images/dashboard-overview.png)
+<img src="docs/images/transaction-history.png" width="100%" alt="Transaction History"/>
 
-### Model Evaluation
+## REST API
 
-**Model Performance**
+The prediction engine is exposed through a FastAPI application, allowing external clients to submit transaction data and receive structured prediction results.
 
-![Model Performance](docs/images/model-performance.png)
+### API Capabilities
 
-**Confusion Matrix**
+- Transaction prediction through a REST endpoint.
+- Structured request and response validation.
+- Reusable model inference.
+- Probability-based fraud classification.
+- Interactive API documentation.
 
-![Confusion Matrix](docs/images/confusion-matrix.png)
+### API Preview
 
-**Evaluation Curves**
+<table>
+<tr>
+<td width="50%">
+<img src="docs/images/api-request-body.png" width="100%" alt="API Request Body"/>
+</td>
+<td width="50%">
+<img src="docs/images/api-responses.png" width="100%" alt="API Responses"/>
+</td>
+</tr>
+</table>
 
-![Evaluation Curves](docs/images/evaluation-curves.png)
+Interactive API documentation is available through FastAPI's Swagger UI when the application is running.
 
-**Feature Importance**
+## DEPLOYMENT
 
-![Feature Importance](docs/images/feature-importance.png)
-
-### Transaction Analyzer
-
-The Transaction Analyzer allows users to submit transaction features and receive fraud predictions with estimated probabilities.
-
-**Fraud Prediction**
-
-![Fraud Prediction](docs/images/fraud-prediction.png)
-
-**Legitimate Prediction**
-
-![Legitimate Prediction](docs/images/legitimate-prediction.png)
-
-**Transaction Input**
-
-![Transaction Analyzer Input](docs/images/transaction-analyzer-1.png)
-
-**Transaction Input Details**
-
-![Transaction Analyzer Details](docs/images/transaction-analyzer-2.png)
-
-### Transaction History
-
-The dashboard also provides a history of analyzed transactions for monitoring and review.
-
-![Transaction History](docs/images/transaction-history.png)
-
----
-
-## API Documentation
-
-The prediction engine is exposed through a FastAPI application.
-
-### Available Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/health` | Check API health |
-| POST | `/predict` | Predict whether a transaction is fraudulent |
-| GET | `/docs` | Interactive Swagger API documentation |
-
-### Example Prediction Response
-
-```json
-{
-  "fraud_probability": 0.90,
-  "prediction": 1,
-  "decision": "Fraud"
-}
-```
-
-The probability is the model's estimated fraud score, while the final classification uses the configured decision threshold.
-
-### Input Validation
-
-The API validates incoming transaction data before prediction.
-
-Validation includes:
-
-- Exactly 30 expected features.
-- Correct feature order.
-- Numeric input values.
-- No missing values.
-- No infinite or invalid numerical values.
-
-Invalid requests are rejected through API validation rather than being passed directly to the model.
-
-### API Documentation Preview
-
-**Request Body**
-
-![API Request Body](docs/images/api-request-body.png)
-
-**API Responses**
-
-![API Responses](docs/images/api-responses.png)
-
----
-
-## Docker Deployment
-
-The FastAPI application can be packaged and executed inside a Docker container.
-
-### Build the Docker Image
+The API is containerized with Docker to provide a consistent runtime environment and simplify deployment.
 
 ```bash
-docker build -t fraud-detection-api .
+docker build -t fraud-detection-engine .
 ```
-
-### Run the Container
 
 ```bash
-docker run -p 8000:8000 fraud-detection-api
+docker run -p 8000:8000 fraud-detection-engine
 ```
 
-### Access the API
+## QUALITY ASSURANCE
 
-```text
-http://localhost:8000
-```
+Automated tests are included to verify the application and prediction functionality.
 
-Interactive API documentation:
+- **12 automated tests passed**
+- API behavior and validation tested.
+- Prediction functionality tested.
+- Pytest-based test suite.
 
-```text
-http://localhost:8000/docs
-```
+## ENGINEERING DECISIONS
 
-**Note:** The trained model artifact is excluded from Git tracking. It must be generated or obtained locally before building the Docker image, because the Dockerfile requires the model directory during the build.
+| Decision | Rationale |
+|:---|:---|
+| Stratified data splitting | Preserve class distribution across datasets |
+| Average Precision | Evaluate minority-class detection more meaningfully |
+| Tuned Random Forest | Best validation Average Precision among evaluated models |
+| Threshold optimization | Align predictions with a decision-cost objective |
+| Separate inference engine | Reuse prediction logic across application components |
+| FastAPI | Provide a structured REST interface |
+| Docker | Package the application in a consistent environment |
+| Automated testing | Validate application behavior and reduce regressions |
 
----
+## LIMITATIONS & FUTURE WORK
 
-## Automated Testing
+This project is a portfolio-grade prototype, not a production banking fraud platform.
 
-Automated tests were implemented using Pytest to verify core functionality.
+- The dataset uses PCA-transformed features, limiting direct feature interpretability.
+- The cost model is simplified and does not represent actual bank operating costs.
+- Model performance may change with real-world transaction distributions.
+- Production use would require monitoring, retraining strategies, security controls, and more extensive operational validation.
 
-The test suite covers model and API behavior, including prediction functionality and input validation.
+## TECHNOLOGY STACK
 
-Run the tests:
-
-```bash
-pytest -v
-```
-
-**Latest test result:**
-
-```text
-12 passed, 1 warning
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.13
-- Git
-- Docker (optional, for containerized API execution)
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/Ghostcline/Fraud-Detection-Engine.git
-
-cd Fraud-Detection-Engine
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Prepare the Required Artifacts
-
-The dataset and generated model artifacts are not tracked in Git.
-
-Before running the application, prepare the required local files:
-
-```text
-data/
-├── data_splits.pkl
-└── ...
-
-models/
-└── fraud_detection_model.pkl
-```
-
-The training script expects `data/data_splits.pkl` and saves the trained Random Forest model to `models/fraud_detection_model.pkl`.
-
-To train the model after preparing the data splits:
-
-```bash
-python -m src.train
-```
-
-### 5. Run the FastAPI Application
-
-```bash
-uvicorn api.main:app --reload
-```
-
-Open the interactive API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### 6. Run the Streamlit Dashboard
-
-Open a separate terminal, activate the same virtual environment, and run:
-
-```bash
-streamlit run dashboard/app.py
-```
-
-The dashboard communicates with the FastAPI service, so the API should be running when using transaction prediction features.
-
----
-
-## Project Structure
-
-```text
-Fraud-Detection-Engine/
-│
-├── api/
-│   ├── main.py
-│   └── schemas.py
-│
-├── dashboard/
-│   ├── app.py
-│   └── create_demo_data.py
-│
-├── data/
-│   └── (local datasets and generated splits)
-│
-├── docs/
-│   └── images/
-│       ├── api-request-body.png
-│       ├── api-responses.png
-│       ├── confusion-matrix.png
-│       ├── dashboard-overview.png
-│       ├── evaluation-curves.png
-│       ├── feature-importance.png
-│       ├── fraud-prediction.png
-│       ├── legitimate-prediction.png
-│       ├── model-performance.png
-│       ├── transaction-analyzer-1.png
-│       ├── transaction-analyzer-2.png
-│       └── transaction-history.png
-│
-├── models/
-│   └── (locally generated model artifacts)
-│
-├── notebooks/
-│   ├── 01_EDA.ipynb
-│   ├── 02_Preprocessing.ipynb
-│   ├── 03_Model_Training.ipynb
-│   ├── 04_Model_Evaluation.ipynb
-│   └── 05_Threshold_Tuning.ipynb
-│
-├── src/
-│   ├── __init__.py
-│   ├── evaluate.py
-│   ├── predict.py
-│   ├── preprocessing.py
-│   └── train.py
-│
-├── tests/
-│   ├── test_api.py
-│   └── test_model.py
-│
-├── .gitignore
-├── Dockerfile
-├── requirements.txt
-└── README.md
-```
-
----
-
-## Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
+| Area | Technologies |
+|:---|:---|
+| Language | Python |
 | Data Processing | Pandas, NumPy |
 | Machine Learning | Scikit-learn, XGBoost |
-| Data Visualization | Matplotlib, Seaborn |
+| Visualization | Matplotlib, Seaborn |
 | Model Persistence | Joblib |
-| Backend | FastAPI |
-| API Validation | Pydantic |
-| Dashboard | Streamlit |
+| Backend | FastAPI, Pydantic |
+| Frontend | Streamlit |
 | Testing | Pytest |
-| Containerization | Docker |
+| Deployment | Docker |
 | Version Control | Git, GitHub |
 
 ---
 
-## Engineering Decisions
+<div align="center">
 
-Several decisions were made to make the project more than a simple model-training exercise.
+## BUILT TO GO BEYOND THE NOTEBOOK.
 
-**1. Average Precision over Accuracy**
+An end-to-end Machine Learning engineering project.
 
-Accuracy can be misleading in highly imbalanced classification. Average Precision provides a more informative view of positive-class retrieval performance.
+**[GitHub Repository](https://github.com/Ghostcline/Fraud-Detection-Engine)**
 
-**2. Validation-Based Model Selection**
-
-The test set was kept separate from model selection to provide a more independent final evaluation.
-
-**3. Threshold Optimization**
-
-The classification threshold was selected using validation data rather than assuming 0.50 was optimal.
-
-**4. Reusable Prediction Logic**
-
-Prediction functionality was separated from the API implementation, making it easier to reuse and test.
-
-**5. Input Validation**
-
-Incoming transactions are validated before inference to reduce the risk of malformed or invalid input reaching the model.
-
-**6. Containerized Deployment**
-
-Docker provides a consistent environment for running the API.
-
----
-
-## Limitations & Future Improvements
-
-Although the project implements a complete workflow, several improvements could make it more suitable for real-world deployment.
-
-- Evaluate on larger and more diverse transaction datasets.
-- Investigate temporal validation and concept drift.
-- Introduce more realistic business cost models.
-- Add model monitoring and prediction logging.
-- Implement model versioning and experiment tracking.
-- Add authentication and production-grade API security.
-- Explore explainability techniques such as SHAP.
-- Add automated CI workflows.
-- Improve the dashboard with persistent transaction history.
-
-The current system is an educational and portfolio engineering project, not a production banking fraud detection service.
-
----
-
-## Author
-
-**GitHub:** [@Ghostcline](https://github.com/Ghostcline)
-
-**Project Repository:** [Fraud Detection Engine](https://github.com/Ghostcline/Fraud-Detection-Engine)
-
----
-
-<p align="center">
-  <strong>Built to demonstrate practical Machine Learning Engineering — from experimentation to deployment.</strong>
-</p>
+</div>
